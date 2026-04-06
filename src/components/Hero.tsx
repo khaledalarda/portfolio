@@ -24,8 +24,19 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        {/* Profile image */}
+        <div className="mb-8 animate-fade-in">
+          <div className="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-full p-[3px] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-violet-500">
+            <img
+              src="./profile.jpeg"
+              alt="Khaled Alarda"
+              className="w-full h-full rounded-full object-cover"
+            />
+          </div>
+        </div>
+
         {/* Status badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-8 animate-fade-in">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-6 animate-fade-in animation-delay-100">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-sm text-zinc-400">Available for opportunities</span>
         </div>
