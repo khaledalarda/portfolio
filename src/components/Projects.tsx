@@ -23,6 +23,7 @@ const projects: Project[] = [
     tags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'Shadcn UI', 'Laravel', 'AWS S3', 'Firebase', 'RTL/i18n'],
     icon: Store,
     iconColor: 'from-violet-500 to-fuchsia-500',
+    link: 'https://tal3a.ps/',
     featured: true,
   },
   {
@@ -122,7 +123,7 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
@@ -131,6 +132,17 @@ export default function Projects() {
                       {tag}
                     </span>
                   ))}
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-white bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-lg hover:shadow-lg hover:shadow-violet-500/25 transition-all duration-300"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      Visit Tal3a
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

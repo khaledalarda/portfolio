@@ -53,9 +53,9 @@ export default function Hero() {
         {/* Description */}
         <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-slide-up animation-delay-300">
           9+ years crafting scalable web applications, leading frontend teams, and co-founding{' '}
-          <button onClick={() => scrollTo('#tal3a')} className="text-violet-400 hover:text-violet-300 transition-colors font-medium">
+          <a href="https://tal3a.ps/" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors font-medium">
             Tal3a
-          </button>
+          </a>
           {' '}&mdash; Palestine's emerging multi-vendor marketplace.
           Currently building Upwork Outcomes at{' '}
           <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors font-medium">
