@@ -1,171 +1,92 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
-import { useState, FormEvent } from 'react';
+import { Mail, MapPin, Phone, Linkedin, Send } from 'lucide-react';
+
+const contactInfo = [
+  {
+    icon: Mail,
+    label: 'Email',
+    value: 'khalid.jamal.4002@gmail.com',
+    href: 'mailto:khalid.jamal.4002@gmail.com',
+  },
+  {
+    icon: Phone,
+    label: 'Phone',
+    value: '+972 56-904-8848',
+    href: 'tel:+972569048848',
+  },
+  {
+    icon: MapPin,
+    label: 'Location',
+    value: 'Ramallah, Palestine',
+  },
+  {
+    icon: Linkedin,
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/khalid-ardah',
+    href: 'https://linkedin.com/in/khalid-ardah/',
+  },
+];
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    setIsSubmitting(false);
-    setSubmitStatus('success');
-    setFormData({ name: '', email: '', subject: '', message: '' });
-
-    setTimeout(() => setSubmitStatus('idle'), 5000);
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
-
   return (
-    <section id="contact" className="py-24 bg-slate-950">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            <span className="text-white">Get In </span>
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-              Touch
-            </span>
+    <section id="contact" className="py-28 relative">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
+
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <span className="inline-block px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-violet-400 glass rounded-full mb-4">
+            Contact
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+            Let's{' '}
+            <span className="text-gradient bg-gradient-to-r from-violet-400 to-fuchsia-400">Connect</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto mb-6"></div>
-          <p className="text-slate-400 text-center max-w-2xl mx-auto mb-16">
-            Have a project in mind or just want to chat? I'd love to hear from you.
+          <p className="text-zinc-400 max-w-lg mx-auto">
+            Have a project in mind, a question, or just want to say hello? I'd love to hear from you.
           </p>
+        </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            <div className="bg-slate-900 rounded-xl p-6 border border-slate-800 hover:border-blue-500 transition-all duration-300 text-center group">
-              <div className="w-14 h-14 bg-blue-500/10 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500/20 transition-colors">
-                <Mail className="w-7 h-7 text-blue-400" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Email</h3>
-              <a href="mailto:khalid.jamal.4002@gmail.com" className="text-slate-400 hover:text-blue-400 transition-colors">
-                khalid.jamal.4002@gmail.com
-              </a>
-            </div>
-
-            <div className="bg-slate-900 rounded-xl p-6 border border-slate-800 hover:border-cyan-500 transition-all duration-300 text-center group">
-              <div className="w-14 h-14 bg-cyan-500/10 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-cyan-500/20 transition-colors">
-                <Phone className="w-7 h-7 text-cyan-400" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Phone</h3>
-              <a href="tel:+972569048848" className="text-slate-400 hover:text-cyan-400 transition-colors">
-                +972 56-904-8848
-              </a>
-            </div>
-
-            <div className="bg-slate-900 rounded-xl p-6 border border-slate-800 hover:border-teal-500 transition-all duration-300 text-center group">
-              <div className="w-14 h-14 bg-teal-500/10 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-teal-500/20 transition-colors">
-                <MapPin className="w-7 h-7 text-teal-400" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Location</h3>
-              <p className="text-slate-400">Ramallah, Palestine</p>
-            </div>
-          </div>
-
-          <div className="bg-slate-900 rounded-xl p-8 border border-slate-800">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-slate-300 mb-2 font-medium">
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
-                    placeholder="John Doe"
-                  />
+        <div className="grid md:grid-cols-2 gap-6">
+          {contactInfo.map((item) => {
+            const content = (
+              <div className="glass glass-hover rounded-2xl p-6 flex items-center gap-5 transition-all duration-300 hover:-translate-y-0.5 group">
+                <div className="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-violet-500/20 transition-colors">
+                  <item.icon className="w-5 h-5 text-violet-400" />
                 </div>
-                <div>
-                  <label htmlFor="email" className="block text-slate-300 mb-2 font-medium">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
-                    placeholder="john@example.com"
-                  />
+                <div className="min-w-0">
+                  <p className="text-xs text-zinc-500 uppercase tracking-wider mb-0.5">{item.label}</p>
+                  <p className="text-zinc-200 font-medium truncate group-hover:text-violet-300 transition-colors">
+                    {item.value}
+                  </p>
                 </div>
               </div>
+            );
 
-              <div>
-                <label htmlFor="subject" className="block text-slate-300 mb-2 font-medium">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
-                  placeholder="Project Inquiry"
-                />
-              </div>
+            if (item.href) {
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith('http') ? '_blank' : undefined}
+                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {content}
+                </a>
+              );
+            }
 
-              <div>
-                <label htmlFor="message" className="block text-slate-300 mb-2 font-medium">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
-                  placeholder="Tell me about your project..."
-                ></textarea>
-              </div>
+            return <div key={item.label}>{content}</div>;
+          })}
+        </div>
 
-              {submitStatus === 'success' && (
-                <div className="bg-green-500/10 border border-green-500/50 rounded-lg p-4 text-green-400">
-                  Message sent successfully! I'll get back to you soon.
-                </div>
-              )}
-
-              {submitStatus === 'error' && (
-                <div className="bg-red-500/10 border border-red-500/50 rounded-lg p-4 text-red-400">
-                  Something went wrong. Please try again.
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-medium hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
-              </button>
-            </form>
-          </div>
+        {/* CTA */}
+        <div className="mt-12 text-center">
+          <a
+            href="mailto:khalid.jamal.4002@gmail.com"
+            className="inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white rounded-xl font-medium hover:shadow-xl hover:shadow-violet-500/25 transition-all duration-300 hover:-translate-y-0.5"
+          >
+            <Send className="w-4 h-4" />
+            Send me an Email
+          </a>
         </div>
       </div>
     </section>

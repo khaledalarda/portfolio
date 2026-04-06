@@ -1,183 +1,185 @@
-import { ExternalLink, Github } from 'lucide-react';
+import type { ElementType } from 'react';
+import { ExternalLink, Smartphone, Stethoscope, Monitor, Store, Gamepad2 } from 'lucide-react';
 
 interface Project {
   title: string;
+  subtitle: string;
   description: string;
-  image: string;
   tags: string[];
-  company?: string;
-  role?: string;
-  github?: string;
-  demo?: string;
-  website?: string;
+  icon: ElementType;
+  iconColor: string;
+  link?: string;
+  featured?: boolean;
+  id?: string;
 }
 
 const projects: Project[] = [
   {
-    title: 'Upwork Outcomes Platform',
-    description: 'Building core pages for Upwork Outcomes, a new results-driven service offering. Collaborating with global cross-functional teams to deliver features aligned with business outcomes. Maintained strong test coverage with unit tests (Vitest) and E2E tests (Cypress).',
-    image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['Nuxt 3', 'Vue.js', 'Vitest', 'Cypress', 'CI/CD', 'Figma'],
-    company: 'Upwork',
-    role: 'Senior Frontend Engineer',
-    website: 'https://www.upwork.com/',
+    id: 'tal3a',
+    title: 'Tal3a (طالعة)',
+    subtitle: 'Co-Founder & Lead Frontend Engineer',
+    description:
+      "Palestine's multi-vendor e-commerce marketplace connecting local shops with customers. Built the entire admin panel from scratch with Next.js 15, React 19, and TypeScript — featuring role-based access for 5 user types, bilingual Arabic/English RTL support, real-time order management, financial wallet system, product catalog with variants and stock tracking, promotions engine, and push notifications. The platform powers the full lifecycle from catalog management to delivery settlement across the West Bank, Jerusalem, and Arab 48 regions.",
+    tags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'Shadcn UI', 'Laravel', 'AWS S3', 'Firebase', 'RTL/i18n'],
+    icon: Store,
+    iconColor: 'from-violet-500 to-fuchsia-500',
+    featured: true,
   },
   {
-    title: 'StoryMe Platform',
-    description: 'Leading the development of a platform for building responsive, story-driven websites. Engineered advanced DOM manipulation with JSON-to-DOM and DOM-to-JSON conversions.',
-    image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['Next.js', 'Redux', 'Redux Saga', 'MUI', 'TypeScript'],
-    company: 'StoryMe LTD',
-    role: 'Frontend Team Lead',
-    website: 'https://storyme.design/',
-  },
-  {
-    title: 'Ninja Van Internal Projects',
-    description: 'Led 5+ internal projects from requirements to delivery, including design system development and cross-functional collaboration.',
-    image: 'https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['React', 'Next.js', 'Go', 'Design System'],
-    company: 'Ninja Van',
-    role: 'Senior Software Engineer',
-    website: 'https://www.ninjavan.co/',
+    title: 'Upwork Outcomes',
+    subtitle: 'Senior Frontend Engineer at Upwork',
+    description:
+      'Core pages for Upwork\'s results-driven service offering. Collaborating with global cross-functional teams in Marketplace Engineering, building with Nuxt 3 and Vue.js. Maintaining strong test coverage with Vitest and Cypress, and contributing to CI/CD tooling improvements.',
+    tags: ['Nuxt 3', 'Vue.js', 'Vitest', 'Cypress', 'CI/CD'],
+    icon: Monitor,
+    iconColor: 'from-emerald-500 to-teal-500',
+    link: 'https://www.upwork.com/',
   },
   {
     title: 'Extra Cash App',
-    description: 'Personal project: Cash back mobile application with 5,000+ active users. Successfully deployed on both Google Play Store and Apple App Store.',
-    image: 'https://images.pexels.com/photos/4968630/pexels-photo-4968630.jpeg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['React Native', 'Mobile', 'iOS', 'Android'],
-    demo: 'https://apps.apple.com/app/extra-cash',
+    subtitle: 'Personal Project — 5,000+ Active Users',
+    description:
+      'A cash-back mobile application deployed on both Google Play Store and Apple App Store. Managed the entire lifecycle from concept and development to deployment and ongoing updates.',
+    tags: ['React Native', 'iOS', 'Android', 'App Store'],
+    icon: Smartphone,
+    iconColor: 'from-amber-500 to-orange-500',
   },
   {
-    title: 'Apple Internal Employee System',
-    description: 'Spearheaded frontend development of an internal system managing inventories and labs, integral to Apple\'s supply chain process.',
-    image: 'https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['Angular', 'Spring Boot', 'TypeScript'],
-    company: 'Apple Inc.',
-    role: 'Frontend Engineer',
-    website: 'https://www.apple.com/',
+    title: 'IOHealth',
+    subtitle: 'Freelance — UAE-Based Healthcare Startup',
+    description:
+      'Healthcare platform streamlining doctor-patient interactions through appointments, chat, and video calls. Worked on key features, enhancing functionality and user experience while collaborating with an international team.',
+    tags: ['React Native', 'Healthcare', 'WebRTC', 'Chat'],
+    icon: Stethoscope,
+    iconColor: 'from-sky-500 to-blue-500',
   },
   {
-    title: 'IOHealth Platform',
-    description: 'Healthcare platform streamlining doctor-patient interactions through appointments, chat, and calls. Freelance project for UAE-based startup.',
-    image: 'https://images.pexels.com/photos/4167542/pexels-photo-4167542.jpeg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['React Native', 'Healthcare', 'WebRTC'],
-    role: 'Freelance',
-    website: 'https://iohealth.com/',
-  },
-  {
-    title: 'Restaurant365 Platform',
-    description: 'Built React components for real-time data transfer using WebSockets, migrated legacy codebase to React, and developed reusable component library.',
-    image: 'https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['React', 'WebSockets', 'Scrum'],
-    company: 'Restaurant365',
-    role: 'Frontend Engineer',
-    website: 'https://www.restaurant365.com/',
+    title: 'MoPC (Mobile of PC)',
+    subtitle: 'Graduation Project — Al-Najah University',
+    description:
+      'A mobile app that connects Android devices with personal computers across the network. Enables remote control of PCs (screenshots, file transfer) and Android devices (contacts, messages, file transfer) in both directions.',
+    tags: ['Java', 'Android', 'Networking', 'Remote Control'],
+    icon: Gamepad2,
+    iconColor: 'from-rose-500 to-pink-500',
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 bg-slate-950">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            <span className="text-white">Featured </span>
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-              Projects
-            </span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto mb-6"></div>
-          <p className="text-slate-400 text-center max-w-2xl mx-auto mb-16">
-            A selection of projects showcasing my experience in frontend development, team leadership, and building scalable applications.
-          </p>
+    <section id="projects" className="py-28 relative">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <div
-                key={index}
-                className="group bg-slate-900 rounded-xl overflow-hidden border border-slate-800 hover:border-blue-500 transition-all duration-300 hover:-translate-y-2"
-              >
-                <div className="relative overflow-hidden aspect-video">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent opacity-60"></div>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <span className="inline-block px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-violet-400 glass rounded-full mb-4">
+            Portfolio
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            Featured{' '}
+            <span className="text-gradient bg-gradient-to-r from-violet-400 to-fuchsia-400">Projects</span>
+          </h2>
+        </div>
+
+        {/* Featured project — Tal3a */}
+        {projects
+          .filter((p) => p.featured)
+          .map((project) => (
+            <div
+              key={project.title}
+              id={project.id}
+              className="relative mb-12 group"
+            >
+              <div className="absolute -inset-1 bg-gradient-to-r from-violet-600/20 via-fuchsia-600/20 to-violet-600/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="relative glass rounded-2xl border-violet-500/10 p-8 sm:p-10 transition-all duration-300 hover:border-violet-500/20">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${project.iconColor} flex items-center justify-center flex-shrink-0`}>
+                    <project.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono uppercase tracking-widest text-violet-400">Featured Project</span>
+                  </div>
                 </div>
 
-                <div className="p-6">
-                  <div className="flex items-start justify-between mb-3">
-                    <h3 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors flex-1">
-                      {project.title}
-                    </h3>
-                  </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white mt-4 mb-1">{project.title}</h3>
+                <p className="text-violet-400 font-medium text-sm mb-5">{project.subtitle}</p>
+                <p className="text-zinc-400 leading-relaxed mb-6 max-w-3xl">{project.description}</p>
 
-                  {project.company && (
-                    <p className="text-sm text-blue-400 mb-2">
-                      {project.role} • {project.company}
-                    </p>
+                {/* Tal3a feature highlights */}
+                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+                  {[
+                    { label: 'User Roles', value: '5 distinct roles' },
+                    { label: 'Languages', value: 'Arabic & English' },
+                    { label: 'Regions', value: 'West Bank, Jerusalem, Arab 48' },
+                    { label: 'Frontend', value: 'Next.js 15 + React 19' },
+                    { label: 'Backend', value: 'Laravel (PHP)' },
+                    { label: 'Mobile', value: 'Flutter App' },
+                  ].map((item) => (
+                    <div key={item.label} className="flex items-center gap-2 text-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-violet-500 flex-shrink-0" />
+                      <span className="text-zinc-500">{item.label}:</span>
+                      <span className="text-zinc-300">{item.value}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 text-xs font-medium bg-violet-500/[0.07] text-violet-300 border border-violet-500/10 rounded-lg"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+
+        {/* Other projects grid */}
+        <div className="grid md:grid-cols-2 gap-6">
+          {projects
+            .filter((p) => !p.featured)
+            .map((project) => (
+              <div
+                key={project.title}
+                className="glass glass-hover rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 group"
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${project.iconColor} flex items-center justify-center flex-shrink-0`}>
+                    <project.icon className="w-5 h-5 text-white" />
+                  </div>
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 text-zinc-600 hover:text-violet-400 transition-colors"
+                      aria-label="Visit website"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   )}
-                  {!project.company && project.role && (
-                    <p className="text-sm text-blue-400 mb-2">
-                      {project.role}
-                    </p>
-                  )}
+                </div>
 
-                  <p className="text-slate-400 mb-4 text-sm leading-relaxed">
-                    {project.description}
-                  </p>
+                <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-violet-300 transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-violet-400/80 mb-3">{project.subtitle}</p>
+                <p className="text-zinc-400 text-sm leading-relaxed mb-5">{project.description}</p>
 
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tags.map((tag, tagIndex) => (
-                      <span
-                        key={tagIndex}
-                        className="px-3 py-1 text-xs bg-slate-800 text-slate-300 rounded-full border border-slate-700"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex gap-4">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-slate-400 hover:text-blue-400 transition-colors"
-                      >
-                        <Github className="w-5 h-5" />
-                        <span className="text-sm">Code</span>
-                      </a>
-                    )}
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                        <span className="text-sm">Demo</span>
-                      </a>
-                    )}
-                    {project.website && (
-                      <a
-                        href={project.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-slate-400 hover:text-green-400 transition-colors"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                        <span className="text-sm">Website</span>
-                      </a>
-                    )}
-                  </div>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 text-xs font-medium bg-white/[0.03] text-zinc-400 border border-white/[0.06] rounded-md"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}
-          </div>
         </div>
       </div>
     </section>

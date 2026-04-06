@@ -1,119 +1,89 @@
-const skillCategories = [
+const skillGroups = [
   {
-    title: 'Frontend',
-    skills: [
-      { name: 'React', level: 95 },
-      { name: 'Next.js', level: 95 },
-      { name: 'TypeScript', level: 93 },
-      { name: 'Angular', level: 88 },
-      { name: 'React Native', level: 90 },
-    ],
+    title: 'Frontend Frameworks',
+    skills: ['Next.js', 'Nuxt 3', 'React', 'Angular', 'Vue.js', 'React Native'],
   },
   {
-    title: 'State & UI',
-    skills: [
-      { name: 'Redux & Saga', level: 92 },
-      { name: 'NgRx', level: 85 },
-      { name: 'Material-UI', level: 90 },
-      { name: 'Ant Design', level: 88 },
-      { name: 'Kendo UI', level: 82 },
-    ],
+    title: 'Languages',
+    skills: ['TypeScript', 'JavaScript', 'Go', 'Java', 'PHP'],
   },
   {
-    title: 'Backend & Tools',
-    skills: [
-      { name: 'Go', level: 80 },
-      { name: 'Spring Boot', level: 75 },
-      { name: 'Git', level: 95 },
-      { name: 'Cypress', level: 85 },
-      { name: 'Jest & Vitest', level: 88 },
-    ],
+    title: 'State & Architecture',
+    skills: ['Redux', 'Redux Saga', 'NgRx', 'Riverpod'],
   },
-];
-
-const technologies = [
-  'Next.js',
-  'React',
-  'Angular',
-  'TypeScript',
-  'Redux',
-  'React Native',
-  'Go',
-  'Material-UI',
-  'Cypress',
-  'Jest',
-  'Git',
-  'Agile/Scrum',
+  {
+    title: 'UI & Styling',
+    skills: ['Tailwind CSS', 'Shadcn UI', 'Material-UI', 'Ant Design', 'Bootstrap'],
+  },
+  {
+    title: 'Backend & API',
+    skills: ['Laravel', 'Spring Boot', 'REST APIs', 'WebSockets', 'Axios'],
+  },
+  {
+    title: 'Testing & Quality',
+    skills: ['Cypress', 'Vitest', 'Jest', 'React Testing Library'],
+  },
+  {
+    title: 'DevOps & Tools',
+    skills: ['Git', 'CI/CD', 'AWS S3', 'Firebase', 'Sentry', 'Perforce'],
+  },
+  {
+    title: 'Methodologies',
+    skills: ['Agile', 'Scrum', 'Sprint Planning', 'Code Review', 'Mentorship'],
+  },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 bg-slate-900">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            <span className="text-white">Skills & </span>
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-              Expertise
-            </span>
+    <section id="skills" className="py-28 relative">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
+
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <span className="inline-block px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-violet-400 glass rounded-full mb-4">
+            Tech Stack
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            Skills &{' '}
+            <span className="text-gradient bg-gradient-to-r from-violet-400 to-fuchsia-400">Expertise</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto mb-6"></div>
-          <p className="text-slate-400 text-center max-w-2xl mx-auto mb-16">
-            Technologies and tools I use to build exceptional frontend applications and lead development teams.
-          </p>
+        </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {skillCategories.map((category, categoryIndex) => (
-              <div
-                key={categoryIndex}
-                className="bg-slate-800 rounded-xl p-8 border border-slate-700 hover:border-blue-500 transition-all duration-300"
-              >
-                <h3 className="text-2xl font-semibold text-white mb-6 text-center">
-                  {category.title}
-                </h3>
-                <div className="space-y-6">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex}>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-slate-300 font-medium">{skill.name}</span>
-                        <span className="text-slate-400 text-sm">{skill.level}%</span>
-                      </div>
-                      <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full transition-all duration-1000 ease-out"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {skillGroups.map((group) => (
+            <div
+              key={group.title}
+              className="glass glass-hover rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1"
+            >
+              <h3 className="text-sm font-semibold text-zinc-300 mb-4 uppercase tracking-wider">
+                {group.title}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1.5 text-xs font-medium bg-violet-500/[0.06] text-zinc-300 border border-violet-500/10 rounded-lg hover:bg-violet-500/[0.12] hover:text-violet-300 hover:border-violet-500/20 transition-all duration-200 cursor-default"
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
-
-          <div className="bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-xl p-8 border border-blue-500/20 mb-12">
-            <h3 className="text-2xl font-semibold text-white mb-6 text-center">Technology Stack</h3>
-            <div className="flex flex-wrap justify-center gap-3">
-              {technologies.map((tech, index) => (
-                <span
-                  key={index}
-                  className="px-5 py-2 bg-slate-800 text-slate-200 rounded-lg border border-slate-700 hover:border-blue-500 hover:bg-slate-750 transition-all duration-300 font-medium"
-                >
-                  {tech}
-                </span>
-              ))}
             </div>
-          </div>
+          ))}
+        </div>
 
-          <div className="bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-xl p-8 border border-blue-500/20">
-            <div className="text-center">
-              <h3 className="text-2xl font-semibold text-white mb-4">Leadership & Methodology</h3>
-              <p className="text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Experienced in leading frontend teams, conducting code reviews, and mentoring developers.
-                Strong advocate for Agile and Scrum methodologies, with proven success in facilitating sprint
-                planning, retrospectives, and delivering projects on time. Passionate about establishing best
-                practices and fostering a culture of continuous improvement.
-              </p>
+        {/* Languages */}
+        <div className="mt-12 glass rounded-2xl p-8 text-center">
+          <h3 className="text-lg font-semibold text-white mb-4">Languages</h3>
+          <div className="flex justify-center gap-8 flex-wrap">
+            <div>
+              <span className="text-2xl font-bold text-white">Arabic</span>
+              <p className="text-sm text-zinc-500 mt-1">Native</p>
+            </div>
+            <div className="w-px h-12 bg-white/[0.06]" />
+            <div>
+              <span className="text-2xl font-bold text-white">English</span>
+              <p className="text-sm text-zinc-500 mt-1">Professional Working Proficiency</p>
             </div>
           </div>
         </div>

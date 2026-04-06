@@ -1,67 +1,97 @@
-import { Code2, Rocket, Users } from 'lucide-react';
+import { Code2, Rocket, Users, GraduationCap } from 'lucide-react';
+
+const highlights = [
+  {
+    icon: Code2,
+    label: 'Years of Experience',
+    value: '9+',
+    color: 'violet',
+  },
+  {
+    icon: Rocket,
+    label: 'Projects Delivered',
+    value: '15+',
+    color: 'fuchsia',
+  },
+  {
+    icon: Users,
+    label: 'Companies',
+    value: '6+',
+    color: 'indigo',
+  },
+  {
+    icon: GraduationCap,
+    label: 'BSc Computer Eng.',
+    value: '2017',
+    color: 'purple',
+  },
+];
+
+const colorMap: Record<string, string> = {
+  violet: 'from-violet-500 to-violet-600 text-violet-400 bg-violet-500/10',
+  fuchsia: 'from-fuchsia-500 to-fuchsia-600 text-fuchsia-400 bg-fuchsia-500/10',
+  indigo: 'from-indigo-500 to-indigo-600 text-indigo-400 bg-indigo-500/10',
+  purple: 'from-purple-500 to-purple-600 text-purple-400 bg-purple-500/10',
+};
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-slate-900">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            <span className="text-white">About </span>
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-              Me
-            </span>
+    <section id="about" className="py-28 relative">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <span className="inline-block px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-violet-400 glass rounded-full mb-4">
+            About Me
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            Building products that{' '}
+            <span className="text-gradient bg-gradient-to-r from-violet-400 to-fuchsia-400">matter</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto mb-16"></div>
+        </div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div>
-              <p className="text-lg text-slate-300 mb-6 leading-relaxed">
-                I'm a Frontend Team Lead and Senior Software Engineer with 7+ years of experience building
-                exceptional web applications. Currently leading a team of 5 frontend engineers at StoryMe,
-                where we build responsive, story-driven websites using Next.js, React, and modern frontend technologies.
-              </p>
-              <p className="text-lg text-slate-300 mb-6 leading-relaxed">
-                My expertise spans the full frontend ecosystem, from architecting scalable applications to
-                mentoring teams and driving technical excellence. I've successfully led multiple projects from
-                requirements gathering to delivery, with experience at companies like Ninja Van, Apple, and Restaurant365.
-              </p>
-              <p className="text-lg text-slate-300 leading-relaxed">
-                I hold a BSc in Computer Engineering from Al-Najah University and am passionate about clean code,
-                agile methodologies, and building products that make a real impact.
-              </p>
-            </div>
+        <div className="grid lg:grid-cols-5 gap-12 items-start">
+          {/* Text */}
+          <div className="lg:col-span-3 space-y-5">
+            <p className="text-lg text-zinc-300 leading-relaxed">
+              I'm a Senior Software Engineer and entrepreneur from Palestine with over 9 years of professional experience
+              building web and mobile applications. My journey spans from creating Angular big-data platforms to leading
+              frontend teams and co-founding a multi-vendor e-commerce marketplace.
+            </p>
+            <p className="text-lg text-zinc-400 leading-relaxed">
+              Currently at <span className="text-zinc-200 font-medium">Upwork</span>, I build core features for Upwork Outcomes
+              using Nuxt 3 and Vue.js, collaborating with global cross-functional teams. Previously, I led 5+ projects at
+              <span className="text-zinc-200 font-medium"> Ninja Van</span> using React/Next.js and Go, and built critical
+              supply-chain systems at <span className="text-zinc-200 font-medium">Apple</span>.
+            </p>
+            <p className="text-lg text-zinc-400 leading-relaxed">
+              As a co-founder of <span className="text-violet-400 font-medium">Tal3a</span>, I architected the entire admin panel
+              from scratch with Next.js 15, React 19, and TypeScript &mdash; serving five distinct user roles across a bilingual
+              (Arabic/English) RTL-aware platform. I also contributed backend features using Laravel.
+            </p>
+            <p className="text-lg text-zinc-400 leading-relaxed">
+              I hold a BSc in Computer Engineering from Al-Najah University, Palestine (2013&ndash;2017), and I'm passionate about
+              clean architecture, developer experience, and building products that serve real communities.
+            </p>
+          </div>
 
-            <div className="grid gap-6">
-              <div className="p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-blue-500 transition-all duration-300 group">
-                <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
-                  <Code2 className="w-6 h-6 text-blue-400" />
+          {/* Stats cards */}
+          <div className="lg:col-span-2 grid grid-cols-2 gap-4">
+            {highlights.map((item) => {
+              const colors = colorMap[item.color];
+              const iconBg = colors.split(' ').slice(2).join(' ');
+              return (
+                <div
+                  key={item.label}
+                  className="glass glass-hover rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-1"
+                >
+                  <div className={`w-11 h-11 rounded-xl ${iconBg} flex items-center justify-center mx-auto mb-3`}>
+                    <item.icon className={`w-5 h-5 ${colors.split(' ')[2]}`} />
+                  </div>
+                  <div className="text-2xl font-bold text-white mb-1">{item.value}</div>
+                  <div className="text-xs text-zinc-500">{item.label}</div>
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">Technical Leadership</h3>
-                <p className="text-slate-400">
-                  Leading teams, conducting code reviews, and establishing best practices for scalable frontend architectures.
-                </p>
-              </div>
-
-              <div className="p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-cyan-500 transition-all duration-300 group">
-                <div className="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-cyan-500/20 transition-colors">
-                  <Rocket className="w-6 h-6 text-cyan-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-2">Project Ownership</h3>
-                <p className="text-slate-400">
-                  Led 5+ projects as PIC from requirements to delivery, facilitating agile processes and sprint planning.
-                </p>
-              </div>
-
-              <div className="p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-teal-500 transition-all duration-300 group">
-                <div className="w-12 h-12 bg-teal-500/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-teal-500/20 transition-colors">
-                  <Users className="w-6 h-6 text-teal-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-2">Mentorship</h3>
-                <p className="text-slate-400">
-                  Providing guidance and support to foster professional growth and maintain high code quality standards.
-                </p>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>

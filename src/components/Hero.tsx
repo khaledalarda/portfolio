@@ -1,92 +1,113 @@
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Linkedin, Mail, MapPin } from 'lucide-react';
 
 export default function Hero() {
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (id: string) => {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1),transparent_50%)]"></div>
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-violet-600/[0.07] rounded-full blur-[120px] animate-pulse-glow" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-fuchsia-600/[0.05] rounded-full blur-[100px] animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-600/[0.04] rounded-full blur-[140px]" />
+      </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-8 animate-fade-in">
-            <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 p-1">
-              <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center">
-                <span className="text-5xl font-bold bg-gradient-to-br from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-                  KA
-                </span>
-              </div>
-            </div>
-          </div>
+      {/* Grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
+        }}
+      />
 
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-slide-up">
-            <span className="text-white">Hi, I'm </span>
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
-              Khaled Alarda
-            </span>
-          </h1>
+      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        {/* Status badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-8 animate-fade-in">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-sm text-zinc-400">Available for opportunities</span>
+        </div>
 
-          <p className="text-xl md:text-2xl text-slate-300 mb-8 animate-slide-up animation-delay-200">
-            Frontend Team Lead & Senior Software Engineer
-          </p>
+        {/* Name */}
+        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 animate-slide-up animation-delay-100">
+          <span className="text-white">Khaled</span>
+          <br />
+          <span className="text-gradient bg-gradient-to-r from-violet-400 via-fuchsia-400 to-violet-400 animate-gradient">
+            Alarda
+          </span>
+        </h1>
 
-          <p className="text-lg text-slate-400 mb-12 max-w-2xl mx-auto animate-slide-up animation-delay-300">
-            Leading teams and building exceptional digital experiences with React, Next.js, and modern web technologies.
-            Specialized in scalable frontend architectures and team mentorship.
-          </p>
+        {/* Title */}
+        <p className="text-lg sm:text-xl md:text-2xl text-zinc-400 mb-3 animate-slide-up animation-delay-200">
+          Senior Software Engineer & Co-Founder
+        </p>
 
-          <div className="flex gap-4 justify-center mb-12 animate-slide-up animation-delay-400">
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('contact');
-              }}
-              className="px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-medium hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-300 hover:-translate-y-1"
-            >
-              Get In Touch
-            </a>
-            <a
-              href="#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('projects');
-              }}
-              className="px-8 py-3 border-2 border-slate-600 text-slate-300 rounded-lg font-medium hover:border-blue-500 hover:text-blue-400 transition-all duration-300 hover:-translate-y-1"
-            >
-              View Projects
-            </a>
-          </div>
+        {/* Location */}
+        <div className="flex items-center justify-center gap-1.5 text-zinc-500 mb-10 animate-slide-up animation-delay-300">
+          <MapPin className="w-4 h-4" />
+          <span className="text-sm">Ramallah, Palestine</span>
+        </div>
 
-          <div className="flex gap-6 justify-center animate-slide-up animation-delay-500">
-            <a
-              href="https://linkedin.com/in/khalid-ardah/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 border border-slate-700 rounded-lg hover:border-blue-500 hover:bg-slate-900 transition-all duration-300 group"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-6 h-6 text-slate-400 group-hover:text-blue-400 transition-colors" />
-            </a>
-            <a
-              href="mailto:khalid.jamal.4002@gmail.com"
-              className="p-3 border border-slate-700 rounded-lg hover:border-blue-500 hover:bg-slate-900 transition-all duration-300 group"
-              aria-label="Email"
-            >
-              <Mail className="w-6 h-6 text-slate-400 group-hover:text-blue-400 transition-colors" />
-            </a>
-          </div>
+        {/* Description */}
+        <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-slide-up animation-delay-300">
+          9+ years crafting scalable web applications, leading frontend teams, and co-founding{' '}
+          <button onClick={() => scrollTo('#tal3a')} className="text-violet-400 hover:text-violet-300 transition-colors font-medium">
+            Tal3a
+          </button>
+          {' '}&mdash; Palestine's emerging multi-vendor marketplace.
+          Currently building Upwork Outcomes at{' '}
+          <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors font-medium">
+            Upwork
+          </a>.
+        </p>
+
+        {/* CTAs */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-slide-up animation-delay-400">
+          <button
+            onClick={() => scrollTo('#contact')}
+            className="px-8 py-3.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white rounded-xl font-medium hover:shadow-xl hover:shadow-violet-500/25 transition-all duration-300 hover:-translate-y-0.5"
+          >
+            Get in Touch
+          </button>
+          <button
+            onClick={() => scrollTo('#projects')}
+            className="px-8 py-3.5 glass glass-hover text-zinc-300 hover:text-white rounded-xl font-medium transition-all duration-300 hover:-translate-y-0.5"
+          >
+            View Work
+          </button>
+        </div>
+
+        {/* Social links */}
+        <div className="flex gap-3 justify-center animate-slide-up animation-delay-500">
+          <a
+            href="https://linkedin.com/in/khalid-ardah/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 glass glass-hover rounded-xl transition-all duration-300 group"
+            aria-label="LinkedIn"
+          >
+            <Linkedin className="w-5 h-5 text-zinc-500 group-hover:text-violet-400 transition-colors" />
+          </a>
+          <a
+            href="mailto:khalid.jamal.4002@gmail.com"
+            className="p-3 glass glass-hover rounded-xl transition-all duration-300 group"
+            aria-label="Email"
+          >
+            <Mail className="w-5 h-5 text-zinc-500 group-hover:text-violet-400 transition-colors" />
+          </a>
         </div>
       </div>
 
+      {/* Scroll indicator */}
       <button
-        onClick={() => scrollToSection('about')}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
+        onClick={() => scrollTo('#about')}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-600 hover:text-zinc-400 transition-colors animate-fade-in animation-delay-700"
         aria-label="Scroll down"
       >
-        <ArrowDown className="w-6 h-6 text-slate-400" />
+        <span className="text-xs font-mono uppercase tracking-widest">Scroll</span>
+        <ArrowDown className="w-4 h-4 animate-bounce" />
       </button>
     </section>
   );
