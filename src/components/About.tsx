@@ -64,8 +64,9 @@ export default function About() {
             </p>
             <p className="text-lg text-zinc-400 leading-relaxed">
               As co-founder and CTO of <span className="text-violet-400 font-medium">Tal3a</span>, I built the web marketplace
-              and the store operations console end to end, and the AI layer on top: AI product drafts from photos, import and finance assistants built on Claude, and a
-              WhatsApp assistant all 45 shops use to create products and update stock by chat.
+              and the store operations console end to end, and the AI layer on top: import and finance assistants built on Claude, and a Claude-powered WhatsApp assistant all
+              45 shops use to create products, update stock and check their finances by chat. I lead a team of 3 engineers
+              alongside marketing and operations.
             </p>
             <p className="text-lg text-zinc-400 leading-relaxed">
               I hold a BSc in Computer Engineering from Al-Najah University, Palestine (2013&ndash;2017), and I'm passionate about

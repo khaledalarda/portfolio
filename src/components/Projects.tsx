@@ -7,7 +7,7 @@ const tal3aFacts: ProjectFact[] = [
   { label: 'Cities', value: 'Ramallah, Jenin, Tulkarm' },
   { label: 'Web', value: 'Next.js 15 + React 19' },
   { label: 'AI', value: 'Claude agents + WhatsApp assistant' },
-  { label: 'Console', value: '7 role-based experiences' },
+  { label: 'Team', value: '3 engineers + marketing & ops' },
 ];
 
 const projects: Project[] = [
@@ -16,7 +16,7 @@ const projects: Project[] = [
     title: 'Tal3a (طالعة)',
     subtitle: 'Co-Founder & CTO',
     description:
-      "A local-shops e-commerce marketplace connecting neighborhood shops with customers. I built the customer web marketplace and the store operations console end to end, front end and back end, plus the AI layer: AI product drafts from photos, import and finance assistants in the admin console, and a WhatsApp assistant that shop owners use to create products and update stock by chat. The console lets shop owners and the Tal3a team run catalog, inventory, promotions, coupons, push campaigns, loyalty, reviews and finance without engineers.",
+      "A local-shops e-commerce marketplace connecting neighborhood shops with customers. I built the customer web marketplace and the store operations console end to end, front end and back end, plus the AI layer: import and finance assistants in the admin console, and a WhatsApp assistant that shop owners use to create products, update stock and check their finances by chat. The console lets shop owners and the Tal3a team run catalog, inventory, promotions, coupons, push campaigns, loyalty, reviews and finance without engineers.",
     tags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'Claude API', 'AI Agents', 'WhatsApp Business', 'Laravel', 'AWS', 'Playwright', 'RTL/i18n'],
     icon: Store,
     iconColor: 'from-violet-500 to-fuchsia-500',
@@ -25,9 +25,9 @@ const projects: Project[] = [
   },
   {
     title: 'Tal3a AI Agents',
-    subtitle: 'Claude agents for shop owners and staff',
+    subtitle: 'Claude agents for shop owners and staff — WhatsApp assistant used by all 45 shops',
     description:
-      'An in-house agent runtime on the Claude API with a tool registry, streamed conversation threads, per-turn budgets, usage quotas and read-only execution for sensitive data. On top of it: AI product drafts that turn a shop owner\'s photos and note into a reviewable product, a catalog import agent with 20+ tools that turns a shop\'s website or spreadsheets into products, and a finance agent for balances, settlements and invoices, with staff approving each agent action.',
+      'An in-house agent runtime on the Claude API with a tool registry, streamed conversation threads, per-turn budgets, usage quotas and read-only execution for sensitive data. On top of it: a WhatsApp assistant where shop owners create products, update stock and ask about their finances, a catalog import agent with 20+ tools that turns a shop\'s website or spreadsheets into products, and a finance agent for balances, settlements and invoices, with staff approving each agent action.',
     tags: ['Claude API', 'Tool Use', 'Agents', 'WhatsApp Business', 'Laravel'],
     icon: Bot,
     iconColor: 'from-fuchsia-500 to-pink-500',
