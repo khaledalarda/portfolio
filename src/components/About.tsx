@@ -4,7 +4,7 @@ const highlights = [
   {
     icon: Code2,
     label: 'Years of Experience',
-    value: '9+',
+    value: '~10',
     color: 'violet',
   },
   {
@@ -53,20 +53,19 @@ export default function About() {
           {/* Text */}
           <div className="lg:col-span-3 space-y-5">
             <p className="text-lg text-zinc-300 leading-relaxed">
-              I'm a Senior Software Engineer and entrepreneur from Palestine with over 9 years of professional experience
-              building web and mobile applications. My journey spans from creating Angular big-data platforms to leading
-              frontend teams and co-founding a multi-vendor e-commerce marketplace.
+              I'm a product-minded front-end engineer from Palestine with nearly 10 years building customer-facing web and
+              mobile products, from Angular big-data platforms to leading teams and co-founding an e-commerce marketplace.
             </p>
             <p className="text-lg text-zinc-400 leading-relaxed">
-              Currently at <span className="text-zinc-200 font-medium">Upwork</span>, I build core features for Upwork Outcomes
-              using Nuxt 3 and Vue.js, collaborating with global cross-functional teams. Previously, I led 5+ projects at
+              Most recently at <span className="text-zinc-200 font-medium">Upwork</span>, I built AI agents that infer
+              freelancer skills and categories, and core pages for Upwork Outcomes. Before that I led a team at
               <span className="text-zinc-200 font-medium"> Ninja Van</span> using React/Next.js and Go, and built critical
               supply-chain systems at <span className="text-zinc-200 font-medium">Apple</span>.
             </p>
             <p className="text-lg text-zinc-400 leading-relaxed">
-              As a co-founder of <span className="text-violet-400 font-medium">Tal3a</span>, I architected the entire admin panel
-              from scratch with Next.js 15, React 19, and TypeScript &mdash; serving five distinct user roles across a bilingual
-              (Arabic/English) RTL-aware platform. I also contributed backend features using Laravel.
+              As co-founder and CTO of <span className="text-violet-400 font-medium">Tal3a</span>, I built the web marketplace
+              and the store operations console end to end, and the AI layer on top: Claude agents on WhatsApp that 45 shop
+              owners use to add products and understand their business, plus a catalog import agent and a finance assistant.
             </p>
             <p className="text-lg text-zinc-400 leading-relaxed">
               I hold a BSc in Computer Engineering from Al-Najah University, Palestine (2013&ndash;2017), and I'm passionate about

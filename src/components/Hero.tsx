@@ -52,26 +52,23 @@ export default function Hero() {
 
         {/* Title */}
         <p className="text-lg sm:text-xl md:text-2xl text-zinc-400 mb-3 animate-slide-up animation-delay-200">
-          Senior Software Engineer & Co-Founder
+          Front-End Engineer · AI Agents · Co-Founder
         </p>
 
         {/* Location */}
         <div className="flex items-center justify-center gap-1.5 text-zinc-500 mb-10 animate-slide-up animation-delay-300">
           <MapPin className="w-4 h-4" />
-          <span className="text-sm">Ramallah, Palestine</span>
+          <span className="text-sm">Ramallah, Palestine · Open to relocation</span>
         </div>
 
         {/* Description */}
         <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-slide-up animation-delay-300">
-          9+ years crafting scalable web applications, leading frontend teams, and co-founding{' '}
+          Nearly 10 years building customer-facing web and mobile products with React, Next.js and TypeScript.
+          Co-founder of{' '}
           <a href="https://tal3a.ps/" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors font-medium">
             Tal3a
           </a>
-          {' '}&mdash; Palestine's emerging multi-vendor marketplace.
-          Currently building Upwork Outcomes at{' '}
-          <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors font-medium">
-            Upwork
-          </a>.
+          , a local-shops marketplace where I built the web marketplace, the store operations console and the AI agents shop owners use every day.
         </p>
 
         {/* CTAs */}

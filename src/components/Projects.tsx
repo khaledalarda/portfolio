@@ -1,37 +1,43 @@
-import type { ElementType } from 'react';
-import { ExternalLink, Smartphone, Stethoscope, Monitor, Store, Gamepad2 } from 'lucide-react';
+import { ExternalLink, Smartphone, Stethoscope, Monitor, Store, Bot } from 'lucide-react';
+import type { Project, ProjectFact } from './types';
 
-interface Project {
-  title: string;
-  subtitle: string;
-  description: string;
-  tags: string[];
-  icon: ElementType;
-  iconColor: string;
-  link?: string;
-  featured?: boolean;
-  id?: string;
-}
+const tal3aFacts: ProjectFact[] = [
+  { label: 'Shops', value: '45 local shops' },
+  { label: 'App users', value: '5,000+' },
+  { label: 'Cities', value: 'Ramallah, Jenin, Tulkarm' },
+  { label: 'Web', value: 'Next.js 15 + React 19' },
+  { label: 'AI', value: 'Claude agents on WhatsApp' },
+  { label: 'Console', value: '7 role-based experiences' },
+];
 
 const projects: Project[] = [
   {
     id: 'tal3a',
     title: 'Tal3a (طالعة)',
-    subtitle: 'Co-Founder & Lead Frontend Engineer',
+    subtitle: 'Co-Founder & CTO',
     description:
-      "Palestine's multi-vendor e-commerce marketplace connecting local shops with customers. Built the entire admin panel from scratch with Next.js 15, React 19, and TypeScript — featuring role-based access for 5 user types, bilingual Arabic/English RTL support, real-time order management, financial wallet system, product catalog with variants and stock tracking, promotions engine, and push notifications. The platform powers the full lifecycle from catalog management to delivery settlement across the West Bank, Jerusalem, and Arab 48 regions.",
-    tags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'Shadcn UI', 'Laravel', 'AWS S3', 'Firebase', 'RTL/i18n'],
+      "A local-shops e-commerce marketplace connecting neighborhood shops with customers. I built the customer web marketplace and the store operations console end to end, front end and back end, plus the AI layer: agents on WhatsApp that let shop owners add products and ask about their shop by chat, a catalog import agent, and a finance assistant. The console lets shop owners and the Tal3a team run catalog, inventory, promotions, coupons, push campaigns, loyalty, reviews and finance without engineers.",
+    tags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'Claude API', 'AI Agents', 'WhatsApp Business', 'Laravel', 'AWS', 'Playwright', 'RTL/i18n'],
     icon: Store,
     iconColor: 'from-violet-500 to-fuchsia-500',
     link: 'https://tal3a.ps/',
     featured: true,
   },
   {
-    title: 'Upwork Outcomes',
-    subtitle: 'Senior Frontend Engineer at Upwork',
+    title: 'Tal3a AI Agents',
+    subtitle: 'Claude agents for shop owners — used by all 45 shops',
     description:
-      'Core pages for Upwork\'s results-driven service offering. Collaborating with global cross-functional teams in Marketplace Engineering, building with Nuxt 3 and Vue.js. Maintaining strong test coverage with Vitest and Cypress, and contributing to CI/CD tooling improvements.',
-    tags: ['Nuxt 3', 'Vue.js', 'Vitest', 'Cypress', 'CI/CD'],
+      'An in-house agent runtime on the Claude API with a tool registry, streamed conversation threads, per-turn budgets, usage quotas and read-only execution for sensitive data. On top of it: a WhatsApp assistant for adding products from photos and notes, a catalog import agent with 20+ tools that turns a shop\'s website or spreadsheets into reviewable product drafts, and a finance agent for balances, settlements and invoices.',
+    tags: ['Claude API', 'Tool Use', 'Agents', 'WhatsApp Business', 'Laravel'],
+    icon: Bot,
+    iconColor: 'from-fuchsia-500 to-pink-500',
+  },
+  {
+    title: 'Upwork — AI Skills Inference & Outcomes',
+    subtitle: 'Senior Software Engineer at Upwork',
+    description:
+      'Built an AI feature where agents read freelancer profiles and infer the skills and categories that fit each freelancer, then extended it to suggest skills and categories to clients writing a job post. Also built core pages for Upwork Outcomes with Nuxt 3 and Vue.js, with Vitest and Cypress coverage.',
+    tags: ['AI Agents', 'Nuxt 3', 'Vue.js', 'Vitest', 'Cypress'],
     icon: Monitor,
     iconColor: 'from-emerald-500 to-teal-500',
     link: 'https://www.upwork.com/',
@@ -53,15 +59,6 @@ const projects: Project[] = [
     tags: ['React Native', 'Healthcare', 'WebRTC', 'Chat'],
     icon: Stethoscope,
     iconColor: 'from-sky-500 to-blue-500',
-  },
-  {
-    title: 'MoPC (Mobile of PC)',
-    subtitle: 'Graduation Project — Al-Najah University',
-    description:
-      'A mobile app that connects Android devices with personal computers across the network. Enables remote control of PCs (screenshots, file transfer) and Android devices (contacts, messages, file transfer) in both directions.',
-    tags: ['Java', 'Android', 'Networking', 'Remote Control'],
-    icon: Gamepad2,
-    iconColor: 'from-rose-500 to-pink-500',
   },
 ];
 
@@ -107,14 +104,7 @@ export default function Projects() {
 
                 {/* Tal3a feature highlights */}
                 <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">
-                  {[
-                    { label: 'User Roles', value: '5 distinct roles' },
-                    { label: 'Languages', value: 'Arabic & English' },
-                    { label: 'Regions', value: 'West Bank, Jerusalem, Arab 48' },
-                    { label: 'Frontend', value: 'Next.js 15 + React 19' },
-                    { label: 'Backend', value: 'Laravel (PHP)' },
-                    { label: 'Mobile', value: 'Flutter App' },
-                  ].map((item) => (
+                  {tal3aFacts.map((item) => (
                     <div key={item.label} className="flex items-center gap-2 text-sm">
                       <span className="w-1.5 h-1.5 rounded-full bg-violet-500 flex-shrink-0" />
                       <span className="text-zinc-500">{item.label}:</span>

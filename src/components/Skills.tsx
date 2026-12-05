@@ -1,7 +1,11 @@
 const skillGroups = [
   {
     title: 'Frontend Frameworks',
-    skills: ['Next.js', 'Nuxt 3', 'React', 'Angular', 'Vue.js', 'React Native'],
+    skills: ['React', 'Next.js', 'React Native', 'Vue.js', 'Nuxt 3', 'Angular'],
+  },
+  {
+    title: 'AI & LLMs',
+    skills: ['Claude API', 'AI Agents', 'Tool Use', 'WhatsApp Business Platform', 'n8n', 'Claude Code'],
   },
   {
     title: 'Languages',
@@ -9,7 +13,7 @@ const skillGroups = [
   },
   {
     title: 'State & Architecture',
-    skills: ['Redux', 'Redux Saga', 'NgRx', 'Riverpod'],
+    skills: ['Redux', 'Redux Saga', 'NgRx', 'Design Systems'],
   },
   {
     title: 'UI & Styling',
@@ -17,19 +21,15 @@ const skillGroups = [
   },
   {
     title: 'Backend & API',
-    skills: ['Laravel', 'Spring Boot', 'REST APIs', 'WebSockets', 'Axios'],
+    skills: ['Laravel', 'Go', 'Spring Boot', 'REST APIs', 'MySQL', 'WebSockets'],
   },
   {
     title: 'Testing & Quality',
-    skills: ['Cypress', 'Vitest', 'Jest', 'React Testing Library'],
+    skills: ['Vitest', 'Jest', 'React Testing Library', 'Playwright', 'Cypress', 'MSW'],
   },
   {
     title: 'DevOps & Tools',
-    skills: ['Git', 'CI/CD', 'AWS S3', 'Firebase', 'Sentry', 'Perforce'],
-  },
-  {
-    title: 'Methodologies',
-    skills: ['Agile', 'Scrum', 'Sprint Planning', 'Code Review', 'Mentorship'],
+    skills: ['AWS', 'CI/CD', 'Sentry', 'Statsig', 'Firebase', 'Git'],
   },
 ];
 

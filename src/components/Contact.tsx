@@ -16,7 +16,7 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Ramallah, Palestine',
+    value: 'Ramallah, Palestine · Open to relocation',
   },
   {
     icon: Linkedin,

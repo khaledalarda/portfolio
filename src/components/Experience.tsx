@@ -1,75 +1,65 @@
 import { Building2, ChevronRight } from 'lucide-react';
-
-interface ExperienceItem {
-  title: string;
-  company: string;
-  companyUrl?: string;
-  via?: string;
-  location: string;
-  period: string;
-  highlights: string[];
-  tags: string[];
-  current?: boolean;
-}
+import type { ExperienceItem } from './types';
 
 const experiences: ExperienceItem[] = [
   {
-    title: 'Senior Frontend Engineer',
-    company: 'Upwork',
-    companyUrl: 'https://www.upwork.com',
-    location: 'Ramallah, Palestine',
-    period: 'Sep 2024 — Present',
-    current: true,
-    highlights: [
-      'Building core pages for Upwork Outcomes, a results-driven service offering, using Nuxt 3 and Vue.js with a proprietary design system.',
-      'Collaborating with a global cross-functional team (FE, BE, QA) within the Marketplace Engineering department.',
-      'Maintaining strong test coverage with unit tests (Vitest) and end-to-end tests (Cypress).',
-      'Contributing to internal CI/CD configuration and tooling, improving automation workflows across teams.',
-    ],
-    tags: ['Nuxt 3', 'Vue.js', 'Vitest', 'Cypress', 'CI/CD'],
-  },
-  {
-    title: 'Co-Founder & Lead Frontend Engineer',
+    title: 'Co-Founder & CTO',
     company: 'Tal3a',
-    location: 'Palestine',
-    period: '2024 — Present',
+    companyUrl: 'https://tal3a.ps/',
+    location: 'Ramallah, Palestine',
+    period: 'Jan 2026 — Present',
     current: true,
     highlights: [
-      'Co-founded Tal3a (طالعة), a multi-vendor e-commerce marketplace connecting local Palestinian shops with customers.',
-      'Architected and built the entire admin panel from scratch using Next.js 15, React 19, TypeScript, Tailwind, and Shadcn UI.',
-      'Engineered role-based parallel routing serving 5 distinct user types: admin, vendor, manager, data entry, and marketing.',
-      'Implemented full bilingual (Arabic/English) support with RTL layout, i18n, and locale-aware routing.',
-      'Contributed to backend features using Laravel for admin and customer APIs.',
+      'Co-founded Tal3a (طالعة), a local-shops e-commerce marketplace: 45 shops and 5,000+ app users across Ramallah, Jenin and Tulkarm.',
+      'Built the customer web marketplace end to end (Next.js 15, React 19, TypeScript): search, categories, shop pages, deals and coupons, multi-shop cart, checkout and order tracking, Arabic-first RTL.',
+      'Built the store operations console that lets shop owners and the Tal3a team run the store without engineers: catalog, inventory, promotions, coupons, push campaigns, loyalty, reviews and finance across 7 role-based experiences.',
+      'Built an in-house AI agent runtime on the Claude API (tool registry, streamed threads, per-turn budgets, usage quotas, read-only execution) powering all of Tal3a\'s AI features.',
+      'Integrated AI agents with Meta\'s WhatsApp Business Platform: shop owners add products from photos and notes and ask about their shop, including finances, by chat. Used by all 45 shops.',
+      'Built a catalog import agent with 20+ tools that reads a shop\'s website, spreadsheets or documents and turns them into reviewable product drafts, plus a read-only finance agent.',
+      'Set up an AI-assisted engineering practice with agent instructions, guardrails and human review gates; 900+ automated test files (Vitest, Playwright, MSW).',
     ],
-    tags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'Laravel', 'RTL/i18n'],
+    tags: ['Next.js 15', 'React 19', 'TypeScript', 'Claude API', 'AI Agents', 'WhatsApp Business', 'Laravel', 'AWS'],
   },
   {
     title: 'Senior Software Engineer',
+    company: 'Upwork',
+    companyUrl: 'https://www.upwork.com',
+    location: 'Ramallah, Palestine',
+    period: 'Aug 2024 — Dec 2026',
+    highlights: [
+      'Built an AI skills inference feature where agents read freelancer profiles and infer the skills and categories that fit each freelancer.',
+      'Extended the same agent-based inference to the job-post flow, suggesting categories and skills to clients while they write a job.',
+      'Built core customer-facing pages for Upwork Outcomes with Nuxt 3, Vue.js and Upwork\'s Figma-based design system; earlier built its standalone React predecessor (Outra).',
+      'Maintained strong test coverage with unit (Vitest) and end-to-end (Cypress) tests, and contributed to shared CI/CD tooling.',
+    ],
+    tags: ['AI Agents', 'Nuxt 3', 'Vue.js', 'React', 'Vitest', 'Cypress'],
+  },
+  {
+    title: 'Technical Team Lead',
     company: 'Ninja Van',
     companyUrl: 'https://www.ninjavan.co',
     location: 'Ramallah, Palestine',
     period: 'Mar 2022 — Jul 2024',
     highlights: [
-      'Led 5+ internal projects as PIC, from gathering requirements to implementation and delivery, using React/Next.js and Go.',
-      'Facilitated agile processes, sprint planning, and retrospectives while streamlining project workflows.',
-      'Actively developed the "Akira" design system, enhancing shared components for better integration across projects.',
-      'Provided mentorship and guidance to foster professional growth within the team.',
+      'Led a team of 4 (senior back-end, two senior full-stack and QA engineers) delivering 5+ internal products from requirements to release with React/Next.js and Go.',
+      'Owned architecture decisions and code review across front end and back end; ran sprint planning and retrospectives.',
+      'Contributed shared components to the "Akira" design system used across projects; mentored engineers and coached QA on test design.',
     ],
-    tags: ['React', 'Next.js', 'Go', 'Design Systems', 'Agile'],
+    tags: ['React', 'Next.js', 'Go', 'Design Systems', 'Team Lead'],
   },
   {
-    title: 'Frontend Engineer',
+    title: 'Full Stack Engineer',
     company: 'Apple Inc.',
     companyUrl: 'https://www.apple.com',
     via: 'ASAL Technologies',
     location: 'Ramallah / Herzliya',
     period: 'Apr 2021 — Mar 2022',
     highlights: [
-      'Spearheaded frontend development of an internal system managing inventories and labs, integral to Apple\'s critical supply chain.',
-      'Analyzed and translated business requirements from internal users in Apple laboratories.',
-      'Implemented UIs using Angular and Spring Boot frameworks.',
+      'Led development of an internal inventory and lab management system that became part of Apple\'s critical supply-chain process.',
+      'Built the Angular UIs and the Spring Boot REST APIs, database layer and unit tests behind them.',
+      'Gathered and estimated requirements directly with users in Apple laboratories.',
     ],
-    tags: ['Angular', 'Spring Boot', 'TypeScript'],
+    tags: ['Angular', 'Spring Boot', 'Java', 'TypeScript'],
   },
   {
     title: 'Frontend Engineer',

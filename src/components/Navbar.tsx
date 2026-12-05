@@ -54,7 +54,7 @@ export default function Navbar() {
             </button>
           ))}
           <a
-            href="/Khaled_Alarda_CV.pdf"
+            href="./Khaled_Alarda_CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="ml-2 px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-lg hover:shadow-lg hover:shadow-violet-500/25 transition-all duration-300 hover:-translate-y-0.5"
