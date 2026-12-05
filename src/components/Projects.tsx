@@ -27,7 +27,7 @@ const projects: Project[] = [
     title: 'Tal3a AI Agents',
     subtitle: 'Claude agents for shop owners and staff — WhatsApp assistant used by all 45 shops',
     description:
-      'An in-house agent runtime on the Claude API with a tool registry, streamed conversation threads, per-turn budgets, usage quotas and read-only execution for sensitive data. On top of it: a WhatsApp assistant where shop owners create products, update stock and ask about their finances, a catalog import agent with 20+ tools that turns a shop\'s website or spreadsheets into products, and a finance agent for balances, settlements and invoices, with staff approving each agent action.',
+      'An in-house agent runtime on the Claude API with a tool registry, streamed conversation threads, per-turn budgets, usage quotas and read-only execution for sensitive data. On top of it: a WhatsApp assistant where shop owners create products, update stock and ask about their finances, a catalog import agent with 20+ tools that turns a shop\'s website or spreadsheets into products, and a finance agent for balances, settlements and invoices, with staff approving every change an agent wants to make.',
     tags: ['Claude API', 'Tool Use', 'Agents', 'WhatsApp Business', 'Laravel'],
     icon: Bot,
     iconColor: 'from-fuchsia-500 to-pink-500',
